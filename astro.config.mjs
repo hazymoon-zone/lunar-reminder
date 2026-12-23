@@ -1,5 +1,4 @@
 // @ts-check
-import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, envField } from "astro/config";
 
@@ -8,8 +7,6 @@ import svelte from "@astrojs/svelte";
 // https://astro.build/config
 export default defineConfig({
   output: "server",
-  adapter: cloudflare(),
-
   vite: {
     plugins: [tailwindcss()],
   },
@@ -25,11 +22,7 @@ export default defineConfig({
         access: "secret",
       }),
       DATABASE_URL: envField.string({ context: "server", access: "secret" }),
-      APP_URL: envField.string({
-        context: "client",
-        access: "public",
-        default: "http://localhost:4321",
-      }),
+      APP_URL: envField.string({ context: "server", access: "secret" }),
       BETTER_AUTH_SECRET: envField.string({
         context: "server",
         access: "secret",

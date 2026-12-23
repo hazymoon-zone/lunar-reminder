@@ -3,7 +3,7 @@ is to remind users of events based on the lunar calendar.
 
 Tech Stack:
 
-- Astro V5
+- Astro 7 with Alchemy for Cloudflare deployment
 - Tailwind CSS
 - DaisyUI
 - Vite+

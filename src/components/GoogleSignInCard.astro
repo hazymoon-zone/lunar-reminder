@@ -28,7 +28,6 @@ import MoonIcon from "../assets/icons/moon.svg";
 </div>
 
 <script>
-  import { APP_URL } from "astro:env/client";
   import { authClient } from "../lib/auth-client.ts";
 
   const btnGoogleAuth = document.getElementById("btn-google-auth");
@@ -40,7 +39,7 @@ import MoonIcon from "../assets/icons/moon.svg";
     await authClient.signIn.social({
       provider: "google",
       callbackURL: "/reminders",
-      errorCallbackURL: APP_URL,
+      errorCallbackURL: "/",
     });
   });
 </script>

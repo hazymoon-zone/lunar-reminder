@@ -15,7 +15,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
 
 # macOS-specific files
 .DS_Store
@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 
 .wrangler/
+.alchemy/
+
+# pnpm store created in the container
+.pnpm-store/
