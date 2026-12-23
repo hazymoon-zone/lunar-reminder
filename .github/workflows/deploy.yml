@@ -1,0 +1,44 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+permissions:
+  id-token: write # Infisical OIDC login
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install
+
+      - name: Fetch secrets from Infisical
+        uses: Infisical/secrets-action@v1.0.15
+        with:
+          method: "oidc"
+          identity-id: "336ff1b2-cf61-4de3-b249-52da696d39b0"
+          project-slug: "lunar-reminder-q-gd-a"
+          env-slug: "prod"
+
+      - name: Run migrations
+        run: vpx drizzle-kit migrate
+
+      # --yes also creates the Alchemy state store if it is missing.
+      # --adopt takes over the existing Worker; remove it after the first deploy.
+      - name: Deploy
+        run: vpx alchemy deploy --stage prod --adopt --yes

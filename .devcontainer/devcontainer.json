@@ -1,0 +1,17 @@
+{
+  "name": "Lunar Reminder",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": ["--name", "devcon-${localWorkspaceFolderBasename}"],
+  "workspaceMount": "type=volume,source=${localWorkspaceFolderBasename}-workspace,target=${localWorkspaceFolder}",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "appPort": ["127.0.0.1:4321:4321"],
+  "features": {
+    "ghcr.io/devcontainers-extra/features/fish-apt-get:1": {}
+  },
+  "containerUser": "node",
+  "remoteUser": "node",
+  "updateRemoteUserUID": false,
+  "securityOpt": ["no-new-privileges:true"]
+}

@@ -1,19 +1,28 @@
-import { APP_URL } from "astro:env/client";
-import { BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } from "astro:env/server";
+import {
+  APP_URL,
+  BETTER_AUTH_SECRET,
+  GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET,
+} from "astro:env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin } from "better-auth/plugins";
 import { db } from "../db/index.ts";
 import * as schema from "../db/schemas/auth.ts";
 
+const appUrl = new URL(APP_URL);
+if (appUrl.protocol !== "http:" && appUrl.protocol !== "https:") {
+  throw new Error("APP_URL must use HTTP or HTTPS");
+}
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
     schema,
   }),
-  baseURL: APP_URL,
+  baseURL: appUrl.origin,
   secret: BETTER_AUTH_SECRET,
-  trustedOrigins: [APP_URL],
+  trustedOrigins: [appUrl.origin],
   emailAndPassword: {
     enabled: false,
   },

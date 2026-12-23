@@ -11,7 +11,6 @@ export default defineConfig({
     globals: true,
     alias: {
       "astro:env/server": new URL("./test/shims/astro-env-server.ts", import.meta.url).pathname,
-      "astro:env/client": new URL("./test/shims/astro-env-client.ts", import.meta.url).pathname,
     },
   },
 });
