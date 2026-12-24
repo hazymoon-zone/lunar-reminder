@@ -38,7 +38,6 @@ jobs:
       - name: Run migrations
         run: vpx drizzle-kit migrate
 
-      # --yes also creates the Alchemy state store if it is missing.
-      # --adopt takes over the existing Worker; remove it after the first deploy.
+      # --yes approves the plan; CI can't answer prompts.
       - name: Deploy
-        run: vpx alchemy deploy --stage prod --adopt --yes
+        run: vpx alchemy deploy --stage prod --yes
