@@ -61,10 +61,8 @@ const alert = alertEntries?.[0]?.data;
         {
           reminder.nextAlertDate && (
             <span>
-              Next Alert Date: Lunar
-              {reminder.nextAlertDate?.toLocaleDateString("en-GB")}
-              (Gregorian:{" "}
-              {reminder.nextAlertDateSolar?.toLocaleDateString("en-GB")})
+              Next Alert Date: Lunar {reminder.nextAlertDate.toLocaleDateString("en-GB")}{" "}
+              (Gregorian: {reminder.nextAlertDateSolar?.toLocaleDateString("en-GB")})
             </span>
           )
         }
