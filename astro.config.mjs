@@ -7,6 +7,8 @@ import svelte from "@astrojs/svelte";
 // https://astro.build/config
 export default defineConfig({
   output: "server",
+  // Alchemy's proxy connects to the dev server over IPv4.
+  server: { host: "127.0.0.1" },
   vite: {
     plugins: [tailwindcss()],
   },
