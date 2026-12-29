@@ -28,3 +28,4 @@ pnpm-debug.log*
 
 # pnpm store created in the container
 .pnpm-store/
+scripts/dev.sh
